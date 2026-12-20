@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>西門町 2000–2050｜街景轉蛋機</title>
+<title>西門町 1950–2050｜街景轉蛋機</title>
 <style>
   :root {
     --bg: #FFF3D6;
@@ -29,8 +29,7 @@
   body {
     font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
     background: var(--bg);
-    background-image:
-      radial-gradient(#e9d8a6 2px, transparent 2px);
+    background-image: radial-gradient(#e9d8a6 2px, transparent 2px);
     background-size: 24px 24px;
     color: var(--ink);
     font-size: 16px;
@@ -43,7 +42,6 @@
     margin: 0 auto;
   }
 
-  /* Main Layout */
   .stage {
     display: grid;
     grid-template-columns: 380px 1fr;
@@ -64,7 +62,6 @@
     border-radius: 28px 28px 20px 20px;
     box-shadow: 10px 10px 0px var(--ink);
     padding: 18px 18px 22px;
-    position: relative;
   }
 
   .marquee {
@@ -87,12 +84,10 @@
   .marquee h1 {
     font-size: 26px;
     font-weight: 900;
-    letter-spacing: 0.02em;
     line-height: 1.2;
     margin-top: 2px;
   }
 
-  /* Dome */
   .dome-frame {
     background: #BFEFFF;
     border: var(--border);
@@ -117,11 +112,6 @@
     z-index: 3;
   }
 
-  .capsule-pit {
-    position: absolute;
-    inset: 0;
-  }
-
   .cap {
     position: absolute;
     width: 58px;
@@ -132,7 +122,6 @@
     display: flex;
     flex-direction: column;
     box-shadow: inset -4px -4px 0 rgba(0,0,0,0.12);
-    transition: transform 0.2s;
   }
 
   .cap-top {
@@ -154,7 +143,6 @@
     100% { transform: translate(5px, 3px) rotate(16deg); }
   }
 
-  /* Control Faceplate */
   .faceplate {
     background: var(--cream);
     border: var(--border);
@@ -181,10 +169,8 @@
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 13px;
-    letter-spacing: 0.05em;
   }
 
-  /* Dial Button */
   .dial-wrap {
     display: flex;
     flex-direction: column;
@@ -200,20 +186,14 @@
     border: 5px solid var(--ink);
     box-shadow: 0 7px 0 var(--ink);
     cursor: pointer;
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), box-shadow 0.12s;
   }
 
-  .dial-btn:hover {
-    background: #FFF9DB;
-  }
-
-  .dial-btn:active {
-    box-shadow: 0 2px 0 var(--ink);
-  }
+  .dial-btn:hover { background: #FFF9DB; }
+  .dial-btn:active { box-shadow: 0 2px 0 var(--ink); }
 
   .dial-bar {
     width: 96px;
@@ -236,7 +216,6 @@
     color: #444;
   }
 
-  /* Drop Chute */
   .chute {
     width: 100%;
     background: #1F2937;
@@ -281,28 +260,22 @@
     100% { transform: translateY(6px) rotate(0deg); opacity: 1; }
   }
 
-  /* Right Side: Result + Controls */
+  /* Right Column */
   .right-col {
     display: flex;
     flex-direction: column;
     gap: 20px;
   }
 
-  .card {
-    background: var(--white);
-    border: var(--border);
-    border-radius: 20px;
-    box-shadow: var(--shadow);
-    padding: 20px;
-  }
-
-  .capsule-sheet {
+  .card, .capsule-sheet {
     background: var(--cream);
     border: var(--border);
     border-radius: 20px;
     box-shadow: var(--shadow);
     padding: 20px;
   }
+
+  .card { background: var(--white); }
 
   .sheet-head {
     display: flex;
@@ -336,6 +309,11 @@
     padding: 4px 12px;
     font-size: 14px;
     font-weight: 800;
+  }
+
+  .pill.era {
+    background: var(--ink);
+    color: var(--yellow);
   }
 
   .result-title {
@@ -408,26 +386,18 @@
     transition: transform 0.08s;
   }
 
-  .btn-copy:hover {
-    transform: translate(-1px, -1px);
-  }
+  .btn-copy:hover { transform: translate(-1px, -1px); }
+  .btn-copy:active { transform: translate(2px, 2px); }
 
-  .btn-copy:active {
-    transform: translate(2px, 2px);
-  }
-
-  /* AI Launch Links */
   .ai-launch {
     margin-top: 12px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
   }
 
-  @media (max-width: 560px) {
-    .ai-launch {
-      grid-template-columns: 1fr;
-    }
+  @media (max-width: 720px) {
+    .ai-launch { grid-template-columns: repeat(2, 1fr); }
   }
 
   .ai-link {
@@ -440,8 +410,8 @@
     border: 3px solid var(--ink);
     box-shadow: var(--shadow-sm);
     border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 15px;
+    padding: 10px 8px;
+    font-size: 14px;
     font-weight: 900;
     transition: transform 0.08s, background 0.12s;
   }
@@ -458,7 +428,6 @@
     color: #525252;
   }
 
-  /* Optional Manual Controls */
   .card-title {
     display: flex;
     justify-content: space-between;
@@ -470,13 +439,8 @@
     border-bottom: 2px dashed #d4d4d4;
   }
 
-  .field {
-    margin-bottom: 14px;
-  }
-
-  .field:last-child {
-    margin-bottom: 0;
-  }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
 
   .field-label {
     font-size: 15px;
@@ -559,46 +523,41 @@
 
 <div class="wrap">
   <div class="stage">
-    <!-- Left: Physical Gacha Machine -->
     <aside class="machine">
       <div class="marquee">
-        <div class="marquee-sub">XIMEN 2000–2050</div>
+        <div class="marquee-sub">XIMEN CENTURY 1950–2050</div>
         <h1>西門町街景轉蛋機</h1>
       </div>
 
       <div class="dome-frame" id="dome">
         <div class="dome-gloss"></div>
-        <div class="capsule-pit">
-          <div class="cap" style="left:16px;bottom:8px;transform:rotate(-18deg)"><div class="cap-top" style="background:#FFD166"></div><div class="cap-bot"></div></div>
-          <div class="cap" style="left:66px;bottom:14px;transform:rotate(12deg)"><div class="cap-top" style="background:#06D6A0"></div><div class="cap-bot"></div></div>
-          <div class="cap" style="left:118px;bottom:6px;transform:rotate(-8deg)"><div class="cap-top" style="background:#118AB2"></div><div class="cap-bot"></div></div>
-          <div class="cap" style="left:172px;bottom:16px;transform:rotate(22deg)"><div class="cap-top" style="background:#FF7A59"></div><div class="cap-bot"></div></div>
-          <div class="cap" style="left:226px;bottom:8px;transform:rotate(-15deg)"><div class="cap-top" style="background:#E63946"></div><div class="cap-bot"></div></div>
-          <div class="cap" style="left:274px;bottom:18px;transform:rotate(10deg)"><div class="cap-top" style="background:#9B5DE5"></div><div class="cap-bot"></div></div>
-
-          <div class="cap" style="left:42px;bottom:58px;transform:rotate(26deg)"><div class="cap-top" style="background:#118AB2"></div><div class="cap-bot"></div></div>
-          <div class="cap" style="left:98px;bottom:64px;transform:rotate(-20deg)"><div class="cap-top" style="background:#E63946"></div><div class="cap-bot"></div></div>
-          <div class="cap" style="left:156px;bottom:62px;transform:rotate(14deg)"><div class="cap-top" style="background:#FFD166"></div><div class="cap-bot"></div></div>
-          <div class="cap" style="left:212px;bottom:66px;transform:rotate(-12deg)"><div class="cap-top" style="background:#06D6A0"></div><div class="cap-bot"></div></div>
-          <div class="cap" style="left:260px;bottom:58px;transform:rotate(19deg)"><div class="cap-top" style="background:#FF7A59"></div><div class="cap-bot"></div></div>
-
-          <div class="cap" style="left:74px;bottom:112px;transform:rotate(-14deg)"><div class="cap-top" style="background:#9B5DE5"></div><div class="cap-bot"></div></div>
-          <div class="cap" style="left:134px;bottom:116px;transform:rotate(20deg)"><div class="cap-top" style="background:#06D6A0"></div><div class="cap-bot"></div></div>
-          <div class="cap" style="left:194px;bottom:112px;transform:rotate(-18deg)"><div class="cap-top" style="background:#118AB2"></div><div class="cap-bot"></div></div>
-        </div>
+        <div class="cap" style="left:16px;bottom:8px;transform:rotate(-18deg)"><div class="cap-top" style="background:#FFD166"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:66px;bottom:14px;transform:rotate(12deg)"><div class="cap-top" style="background:#06D6A0"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:118px;bottom:6px;transform:rotate(-8deg)"><div class="cap-top" style="background:#118AB2"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:172px;bottom:16px;transform:rotate(22deg)"><div class="cap-top" style="background:#FF7A59"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:226px;bottom:8px;transform:rotate(-15deg)"><div class="cap-top" style="background:#E63946"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:274px;bottom:18px;transform:rotate(10deg)"><div class="cap-top" style="background:#9B5DE5"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:42px;bottom:58px;transform:rotate(26deg)"><div class="cap-top" style="background:#118AB2"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:98px;bottom:64px;transform:rotate(-20deg)"><div class="cap-top" style="background:#E63946"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:156px;bottom:62px;transform:rotate(14deg)"><div class="cap-top" style="background:#FFD166"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:212px;bottom:66px;transform:rotate(-12deg)"><div class="cap-top" style="background:#06D6A0"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:260px;bottom:58px;transform:rotate(19deg)"><div class="cap-top" style="background:#FF7A59"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:74px;bottom:112px;transform:rotate(-14deg)"><div class="cap-top" style="background:#9B5DE5"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:134px;bottom:116px;transform:rotate(20deg)"><div class="cap-top" style="background:#06D6A0"></div><div class="cap-bot"></div></div>
+        <div class="cap" style="left:194px;bottom:112px;transform:rotate(-18deg)"><div class="cap-top" style="background:#118AB2"></div><div class="cap-bot"></div></div>
       </div>
 
       <div class="faceplate">
         <div class="price-tag">
-          <span>一次一顆 5 秒街景</span>
-          <span class="coin-slot">FREE</span>
+          <span>百年跨度・一次一顆</span>
+          <span class="coin-slot">1950–2050</span>
         </div>
 
         <div class="dial-wrap">
           <button type="button" class="dial-btn" id="btnSpin" aria-label="轉動轉蛋機">
             <span class="dial-bar">轉一下</span>
           </button>
-          <span class="dial-hint">點擊旋鈕抽出全新世界線</span>
+          <span class="dial-hint">點擊旋鈕抽出百年世界線</span>
         </div>
 
         <div class="chute">
@@ -611,11 +570,10 @@
       </div>
     </aside>
 
-    <!-- Right: Capsule Result & Manual Fine-tune -->
     <main class="right-col">
       <section class="capsule-sheet">
         <div class="sheet-head">
-          <span class="badge-seed" id="seedBadge">#XMN-2026</span>
+          <span class="badge-seed" id="seedBadge">#XMN-1975</span>
           <span style="font-size:14px;font-weight:900;color:#555;">蛋紙結果｜5 秒影片 Prompt</span>
         </div>
 
@@ -625,16 +583,16 @@
 
         <div class="stats">
           <div class="stat">
-            <div class="stat-k">空置率</div>
-            <div class="stat-v" id="statVac">4.6%</div>
+            <div class="stat-k" id="statLabel1">推估空置率</div>
+            <div class="stat-v" id="statVal1">4.6%</div>
           </div>
           <div class="stat">
             <div class="stat-k">電影院</div>
-            <div class="stat-v" id="statCin">6 館</div>
+            <div class="stat-v" id="statVal2">6 館</div>
           </div>
           <div class="stat">
             <div class="stat-k">次文化</div>
-            <div class="stat-v" id="statCul">72</div>
+            <div class="stat-v" id="statVal3">72</div>
           </div>
         </div>
 
@@ -645,8 +603,9 @@
           <a class="ai-link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">開啟 Gemini</a>
           <a class="ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">開啟 ChatGPT</a>
           <a class="ai-link" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">開啟 Claude</a>
+          <a class="ai-link" id="museLink" href="#" target="_blank" rel="noopener noreferrer">Muse（自訂）</a>
         </div>
-        <p class="ai-note">先按上方複製，再點 AI 連結開新分頁貼上執行（URL 參數不保證自動填入輸入框）。</p>
+        <p class="ai-note">先按上方複製，再點 AI 連結開新分頁貼上執行。Muse 連結可在下方手動填入你使用的網址。</p>
       </section>
 
       <section class="card">
@@ -656,17 +615,26 @@
         </div>
 
         <div class="field">
+          <div class="field-label">
+            <span>Muse 網址（本機儲存）</span>
+          </div>
+          <div class="slider-row">
+            <input type="url" id="museInput" placeholder="https://..." style="flex:1;padding:8px 12px;border:2.5px solid var(--ink);border-radius:10px;font-size:14px;font-weight:700;">
+          </div>
+        </div>
+
+        <div class="field">
           <div class="field-label">地點</div>
           <div class="chips" id="camChips"></div>
         </div>
 
         <div class="field">
           <div class="field-label">
-            <span>年份 (2002–2050)</span>
-            <span class="year-badge" id="yearBadge">2026</span>
+            <span>年份 (1950–2050)</span>
+            <span class="year-badge" id="yearBadge">1975</span>
           </div>
           <div class="slider-row">
-            <input type="range" id="yearSlider" min="2002" max="2050" value="2026">
+            <input type="range" id="yearSlider" min="1950" max="2050" value="1975">
           </div>
         </div>
 
@@ -681,13 +649,13 @@
         </div>
 
         <div class="field">
-          <div class="field-label">2000 年｜徒步區與紅樓</div>
-          <div class="chips" id="d2000Chips"></div>
+          <div class="field-label">1960–1980 年代｜戲院與中華商場</div>
+          <div class="chips" id="dMidChips"></div>
         </div>
 
         <div class="field">
-          <div class="field-label">2010 年｜電影街與觀光</div>
-          <div class="chips" id="d2010Chips"></div>
+          <div class="field-label">2000 年｜徒步區與紅樓</div>
+          <div class="chips" id="d2000Chips"></div>
         </div>
 
         <div class="field">
@@ -705,87 +673,105 @@
 const COLORS = ['#FFD166', '#06D6A0', '#118AB2', '#FF7A59', '#E63946', '#9B5DE5'];
 
 const CAMS = [
-  { id: 'wuchang', label: '武昌街電影街', p: 'Wuchang Street Sec 2 movie theatre district with Wannian Commercial Building and Ambassador Theatre facades, Ximending, Taipei' },
-  { id: 'redhouse', label: '西門紅樓廣場', p: 'Ximen Red House historic red-brick plaza and MRT Ximen Station Exit 6 with the rainbow crosswalk, Ximending, Taipei' },
-  { id: 'hanzhong', label: '漢中街徒步區', p: 'Hanzhong Street bustling pedestrian shopping corridor lined with dense vertical Taiwanese signboards, Ximending, Taipei' },
-  { id: 'american', label: '昆明街美國街', p: 'Kunming Street Lane 96 (American Street) narrow urban alley packed with streetwear shops and colorful graffiti murals, Ximending, Taipei' }
+  { id: 'wuchang', label: '武昌街電影街', p: 'Wuchang Street Sec 2 cinema district around Wannian and Ambassador Theatre, Ximending, Taipei' },
+  { id: 'redhouse', label: '西門紅樓廣場', p: 'Ximen Red House historic octagonal brick plaza and surrounding square, Ximending, Taipei' },
+  { id: 'hanzhong', label: '漢中街徒步區', p: 'Hanzhong Street main commercial corridor lined with vertical Taiwanese signboards, Ximending, Taipei' },
+  { id: 'american', label: '昆明街美國街', p: 'Kunming Street Lane 96 alley and surrounding street-culture blocks, Ximending, Taipei' }
+];
+
+const D_MID = [
+  { id: 'golden', label: '戲院黃金盛世', cin: 4, cul: 14, p: 'grand hand-painted cinema billboards, bustling matinee crowds, vintage theater marquees' },
+  { id: 'arcade', label: '中華商場繁華', cin: 2, cul: 10, p: 'lively mid-century shopping arcades, electronics and record shops, classic buses' },
+  { id: 'transition', label: '轉型與霓虹過渡', cin: 1, cul: 16, p: 'transitioning storefronts blending retro signs with early neon and karaoke culture' }
 ];
 
 const D2000 = [
-  { id: 'plaza', label: '擴大徒步區', vac: -2, cin: 1, cul: 14, p: 'expanded pedestrian-only pavement, revitalized historic brick plaza, lively street seating' },
-  { id: 'car', label: '恢復車道', vac: 4, cin: -1, cul: -12, p: 'narrow congested sidewalks beside active traffic lanes filled with scooters and sedans' },
-  { id: 'mall', label: '大型商場改建', vac: 1, cin: -2, cul: -18, p: 'modern glass commercial high-rise replacing older street-level low-rise heritage blocks' }
-];
-
-const D2010 = [
-  { id: 'cinema', label: '電影街保全', vac: -1, cin: 4, cul: 16, p: 'glowing dense cinema marquees, classic movie posters, independent small-lot storefronts' },
-  { id: 'chain', label: '全球品牌進駐', vac: -3, cin: -3, cul: -15, p: 'giant bright LED video billboards, international flagship chains, suitcase-carrying tourists' },
-  { id: 'night', label: '街頭夜間特化', vac: 0, cin: 1, cul: 24, p: 'vibrant late-night indie music flyers, skateboarders, street fashion stalls, glowing neon alleyways' }
+  { id: 'plaza', label: '擴大徒步區', vac: -2, cin: 1, cul: 14, p: 'expanded pedestrian-only pavement, revitalized historic brick plaza' },
+  { id: 'car', label: '恢復車道', vac: 4, cin: -1, cul: -12, p: 'narrow sidewalks beside active traffic lanes filled with scooters and cars' },
+  { id: 'mall', label: '大型商場改建', vac: 1, cin: -2, cul: -18, p: 'modern glass commercial high-rise replacing older low-rise blocks' }
 ];
 
 const D2020 = [
-  { id: 'support', label: '租金補貼救老店', vac: -3, cin: 1, cul: 12, p: 'resilient independent Taiwanese mom-and-pop shops, hand-painted local signs, warm lived-in arcade interiors' },
-  { id: 'market', label: '市場洗牌換血', vac: 5, cin: -2, cul: -10, p: 'sleek renovated retail units mixed with occasional closed metal shutters and leasing banners' }
+  { id: 'support', label: '租金補貼救老店', vac: -3, cin: 1, cul: 12, p: 'resilient independent Taiwanese mom-and-pop shops and warm arcade interiors' },
+  { id: 'market', label: '市場洗牌換血', vac: 5, cin: -2, cul: -10, p: 'sleek renovated retail units mixed with closed metal shutters and leasing banners' }
 ];
 
 const TIMES = [
-  { id: 'dawn', label: '清晨', p: 'early dawn soft cool blue-pink light, quiet waking city' },
-  { id: 'noon', label: '正午', p: 'bright harsh subtropical midday sun, crisp deep arcade shadows' },
-  { id: 'blue', label: '藍調傍晚', p: 'blue hour dusk twilight, rich indigo sky contrasting warm glowing shop lights' },
-  { id: 'night', label: '深夜', p: 'vivid neon-drenched night, dramatic pools of street light and signage glow' }
+  { id: 'dawn', label: '清晨', p: 'early dawn soft cool light, quiet waking street' },
+  { id: 'noon', label: '正午', p: 'bright subtropical midday sun, crisp deep arcade shadows' },
+  { id: 'blue', label: '藍調傍晚', p: 'blue hour dusk twilight, rich indigo sky with warm glowing shop lights' },
+  { id: 'night', label: '深夜', p: 'vivid neon-drenched night, dramatic pools of street light' }
 ];
 
 const WEATHERS = [
-  { id: 'clear', label: '晴朗', p: 'clear crisp air, clean atmospheric visibility' },
-  { id: 'cloudy', label: '陰天', p: 'soft overcast diffused light, authentic muted documentary colors' },
-  { id: 'rain', label: '陣雨', p: 'steady light rain, umbrellas drifting through the crowd, shimmering rain streaks' },
-  { id: 'typhoon', label: '颱風剛過', p: 'after-typhoon wet reflective asphalt, wind-ruffled hanging banners, damp scattered leaves' },
-  { id: 'storm', label: '雷陣雨剛停', p: 'steamy post-summer-thunderstorm wet pavement with strong neon mirror reflections' }
+  { id: 'clear', label: '晴朗', p: 'clear crisp air, clean visibility' },
+  { id: 'cloudy', label: '陰天', p: 'soft overcast diffused light, muted documentary colors' },
+  { id: 'rain', label: '陣雨', p: 'steady light rain, umbrellas and shimmering rain streaks' },
+  { id: 'typhoon', label: '颱風剛過', p: 'after-typhoon wet reflective asphalt, wind-ruffled banners, damp leaves' },
+  { id: 'storm', label: '雷陣雨剛停', p: 'steamy post-thunderstorm wet pavement with strong neon reflections' }
 ];
 
 const EVENTS = [
-  { name: '臺語電影橫掃國際影展', desc: '武昌街老戲院外排滿買票與打卡的影迷，手繪感海報重新掛上騎樓。', vac: -2, cin: 2, cul: 12, p: 'lines of excited film fans gathered beneath oversized movie posters and glowing theatre marquees' },
-  { name: '日韓綜藝取景大爆紅', desc: '巷弄小吃攤與舊招牌成為外國旅客朝聖地，街頭多出日韓英指標。', vac: -3, cin: 0, cul: -4, p: 'international travelers filming street food stalls and posing beneath multilingual neon signs' },
-  { name: '老戲院改建精品旅館', desc: '一間經典戲院謝幕，街角換成極簡木質與暖光大廳。', vac: -1, cin: -2, cul: -6, p: 'warm minimalist boutique hotel entrance standing beside older weathered commercial buildings' },
-  { name: '超強颱風後招牌更新潮', desc: '老舊壓克力燈箱大批淘汰，換上更俐落的金屬字與霓虹條燈。', vac: 0, cin: 0, cul: 6, p: 'crisp newly mounted metal-framed signboards alongside damp weathered concrete facades' },
-  { name: '獨立音樂節封街演出', desc: '周末下午街頭架起小型舞台，年輕樂團與聽眾擠滿十字路口。', vac: -1, cin: 0, cul: 18, p: 'energetic crowd gathered around a compact street music setup, fluttering festival pennants' },
-  { name: '夾娃娃機店退燒轉型', desc: '成排空白店面被扭蛋、底片沖洗與咖啡外帶窗口取代。', vac: 1, cin: 0, cul: 10, p: 'compact analog film kiosks, capsule toy corners, and takeout coffee windows glowing along the arcade' },
-  { name: '國際平價服飾撤櫃', desc: '轉角黃金店面拉下鐵捲門，貼滿巨幅招租帆布等待新買主。', vac: 6, cin: 0, cul: -2, p: 'closed corrugated metal shutters and large red leasing banners on a corner building' },
-  { name: '深夜二手書與黑膠市集', desc: '騎樓在晚間九點後變成挖寶走廊，暖黃鎢絲燈排成一條河。', vac: -1, cin: 0, cul: 15, p: 'late-night street stalls selling vinyl records and vintage books under warm hanging bulbs' },
-  { name: '經典漫畫改編動畫聖地', desc: '看板與牆面出現大量角色聯名視覺，學生與 Cosplayer 絡繹不絕。', vac: -2, cin: 1, cul: 14, p: 'colorful anime collaboration banners hanging above lively youth crowds in street fashion' },
-  { name: '夏日熱浪破紀錄', desc: '街道在午後顯得慵懶，騎樓下人人手拿手搖飲與手持小風扇。', vac: 0, cin: 0, cul: 2, p: 'people walking through shaded arcades holding iced bubble tea cups in warm shimmering heat' },
-  { name: '全區電動機車全面普及', desc: '街角停放的油車幾乎消失，環境只剩安靜的輪胎滾水聲與人聲。', vac: 0, cin: 0, cul: 4, p: 'sleek parked electric scooters lining the curb with minimal exhaust haze' },
-  { name: '在地塗鴉藝術家獲授權', desc: '整面斑駁側牆變成巨幅鮮豔壁畫，成為西門町最新地標。', vac: -1, cin: 0, cul: 16, p: 'vibrant massive urban mural painted across a weathered side wall above strolling pedestrians' },
-  { name: '傳統滷味老店三代接班', desc: '保留老味卻換上俐落包裝，熱氣蒸騰的攤車前大排長龍。', vac: -1, cin: 0, cul: 8, p: 'steam billowing gently from a busy traditional braised-snack street cart under warm bulbs' },
-  { name: '短影音夜拍打卡風暴', desc: '數十組創作者架著手機燈光，把潮濕路面當成天然電影反光板。', vac: -1, cin: 0, cul: 6, p: 'young creators capturing handheld night street clips against glossy wet neon reflections' },
-  { name: '區域租金急漲引發出走', desc: '獨立選物店陸續搬往萬華邊緣巷弄，主幹道鏈鎖密度再升高。', vac: 4, cin: -1, cul: -12, p: 'standardized bright retail chains alternating with empty darkened storefronts' },
-  { name: '露天經典老片放映會', desc: '廣場架起白色帆布銀幕，路人席地坐著重溫九零年代港臺電影。', vac: -1, cin: 1, cul: 17, p: 'outdoor evening film projection screen glowing softly before a relaxed seated crowd' },
-  { name: '滑板少年重返徒步區', desc: '週末黃昏的廣場響起輪子敲擊石磚的節奏，路人圍觀喝采。', vac: 0, cin: 0, cul: 15, p: 'young skateboarders gliding smoothly across the open plaza while onlookers smile' },
-  { name: '復古底片攝影回潮', desc: '街上背著舊式單眼與傻瓜相機的年輕人變多，衝印店燈火通明。', vac: -1, cin: 0, cul: 12, p: 'youth carrying vintage film cameras pausing in front of warmly lit camera shop windows' },
-  { name: '跨年煙火散場狂潮', desc: '午夜過後捷運口湧出滿滿人潮，便利商店與消夜攤全面滿載。', vac: -2, cin: 0, cul: 8, p: 'dense joyful late-night crowd streaming past glowing convenience stores and steamy noodle stalls' },
-  { name: '街區歷史導覽夜走團', desc: '解說員舉著小旗子帶民眾走進騎樓，重新看見日治與戰後立面。', vac: 0, cin: 0, cul: 11, p: 'small walking tour group pausing to admire historic red-brick and terrazzo building details' },
-  { name: '外送騎士大軍穿梭', desc: '路口短暫塞滿亮色保溫箱，與逛街人潮交錯出獨特都市節奏。', vac: 0, cin: 0, cul: -2, p: 'colorful insulated food delivery scooters weaving patiently near the bustling crosswalk' },
-  { name: '快閃市集接力進駐空屋', desc: '原本閒置的轉角鐵門被年輕創作者改造成兩週一換的實驗展間。', vac: -2, cin: 0, cul: 14, p: 'creative pop-up exhibition lights spilling warmly out of a converted small storefront' },
-  { name: '雨夜電線與老招牌修復', desc: '街景刻意保留雜亂卻迷人的臺式垂直招牌感，成為城市美學範本。', vac: 0, cin: 1, cul: 13, p: 'authentic layered vertical Traditional Chinese neon signboards framing the narrow urban canyon' },
-  { name: 'AI 全息廣告看板登場', desc: '建築高層出現裸視立體投影，與地面傳統小吃攤形成強烈反差。', vac: -1, cin: -1, cul: 2, p: 'subtle futuristic 3D digital billboard towering above humble weathered ground-floor street stalls' }
+  { name: '武昌街首輪鉅片大排長龍', desc: '戲院售票口繞了半條街，手繪巨幅海報成為整座街區的視覺中心。', cin: 3, cul: 10, p: 'long excited queues outside grand cinema ticket booths beneath hand-painted film posters' },
+  { name: '冰宮與溜冰場年代', desc: '青少年拎著溜冰鞋穿梭騎樓，唱片行傳出當紅國臺語流行曲。', cin: 1, cul: 18, p: 'youth carrying roller skates past record shops and lively arcade stalls' },
+  { name: '西門市場改建與新攤集', desc: '傳統市場與周邊騎樓重新整隊，熟食攤的蒸氣在黃昏裡翻湧。', cin: 0, cul: 12, p: 'bustling traditional market stalls with steam rising into dusk air' },
+  { name: '臺語電影橫掃國際影展', desc: '老戲院重新掛上經典片單，影迷在雨夜裡排隊入場。', cin: 2, cul: 14, p: 'film fans gathered under glowing theatre marquees during a rainy evening' },
+  { name: '日韓綜藝取景大爆紅', desc: '巷弄小吃攤成為外國旅客朝聖地，街頭多出多語指標。', cin: 0, cul: -4, p: 'international travelers filming street food stalls and neon signs' },
+  { name: '老戲院改建精品旅館', desc: '一間經典戲院謝幕，街角換成極簡木質與暖光大廳。', cin: -2, cul: -6, p: 'minimalist boutique hotel entrance beside weathered commercial facades' },
+  { name: '超強颱風後招牌更新潮', desc: '老舊燈箱大批淘汰，換上更俐落的金屬字與霓虹條燈。', cin: 0, cul: 6, p: 'newly mounted metal-framed signboards beside damp concrete facades' },
+  { name: '獨立音樂節封街演出', desc: '週末街頭架起小型舞台，樂團與聽眾擠滿路口。', cin: 0, cul: 18, p: 'energetic crowd around a compact street music stage with fluttering banners' },
+  { name: '深夜二手書與黑膠市集', desc: '騎樓在晚間九點後變成挖寶走廊，暖黃燈泡排成一條河。', cin: 0, cul: 15, p: 'late-night street stalls selling vinyl records and vintage books' },
+  { name: '全區電動機車全面普及', desc: '街角油車幾乎消失，環境只剩安靜的輪胎滾水聲。', cin: 0, cul: 4, p: 'sleek parked electric scooters lining the curb with minimal exhaust haze' },
+  { name: '快閃市集接力進駐空屋', desc: '原本閒置的轉角鐵門被年輕創作者改造成實驗展間。', cin: 0, cul: 14, p: 'creative pop-up exhibition lights spilling from a converted storefront' },
+  { name: 'AI 全息廣告看板登場', desc: '高層出現裸視立體投影，與地面傳統小吃攤形成強烈反差。', cin: -1, cul: 2, p: 'subtle futuristic 3D digital billboard above weathered ground-floor stalls' }
 ];
 
 const state = {
   cam: 'wuchang',
+  dMid: 'golden',
   d2000: 'plaza',
-  d2010: 'cinema',
   d2020: 'support',
-  year: 2026,
+  year: 1975,
   time: 'blue',
   weather: 'typhoon',
   eventOn: true,
   eventIdx: 0,
-  seed: 2026,
-  dialAngle: 0
+  seed: 1975,
+  dialAngle: 0,
+  museUrl: localStorage.getItem('ximen_muse_url') || ''
 };
 
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
+}
+
+function getEraInfo(year) {
+  if (year < 1980) {
+    return {
+      label: '戲院黃金期',
+      guard: 'no MRT stations, no rainbow crosswalk, no modern LED video billboards, no glass skyscrapers',
+      style: 'authentic mid-century 35mm Eastmancolor film grain, hand-painted signage, vintage sedans and buses'
+    };
+  }
+  if (year < 2000) {
+    return {
+      label: '霓虹轉型期',
+      guard: 'no MRT entrance yet, no rainbow crosswalk',
+      style: 'late-20th-century 35mm film grain, dense neon tubes, MTV and karaoke storefronts'
+    };
+  }
+  if (year <= 2026) {
+    return {
+      label: '當代記憶期',
+      guard: 'authentic contemporary Taipei urban fabric',
+      style: 'contemporary 35mm documentary look, natural film grain, lived-in Taipei texture'
+    };
+  }
+  return {
+    label: '近未來分岐期',
+    guard: 'keep core street geometry and heritage landmarks recognizable',
+    style: 'subtle near-future Taipei urban renewal details blended with preserved historic facades, crisp cinema texture'
+  };
 }
 
 function renderChips(id, items, key) {
@@ -808,33 +794,44 @@ function renderAll() {
   renderChips('camChips', CAMS, 'cam');
   renderChips('timeChips', TIMES, 'time');
   renderChips('weatherChips', WEATHERS, 'weather');
+  renderChips('dMidChips', D_MID, 'dMid');
   renderChips('d2000Chips', D2000, 'd2000');
-  renderChips('d2010Chips', D2010, 'd2010');
   renderChips('d2020Chips', D2020, 'd2020');
 
   document.getElementById('yearSlider').value = state.year;
   document.getElementById('yearBadge').textContent = state.year;
 
+  const museInput = document.getElementById('museInput');
+  const museLink = document.getElementById('museLink');
+  museInput.value = state.museUrl;
+  museLink.href = state.museUrl || '#';
+  museLink.style.opacity = state.museUrl ? '1' : '0.55';
+
   const cam = CAMS.find(x => x.id === state.cam);
+  const dm = D_MID.find(x => x.id === state.dMid);
   const d0 = D2000.find(x => x.id === state.d2000);
-  const d1 = D2010.find(x => x.id === state.d2010);
   const d2 = D2020.find(x => x.id === state.d2020);
   const t = TIMES.find(x => x.id === state.time);
   const w = WEATHERS.find(x => x.id === state.weather);
   const ev = EVENTS[state.eventIdx];
+  const era = getEraInfo(state.year);
 
-  const vac = clamp(+(6.2 + d0.vac + d1.vac + d2.vac + (state.eventOn ? ev.vac : 0) + (state.year - 2026) * 0.08).toFixed(1), 2.1, 26.5);
-  const cin = clamp(Math.round(5 + d0.cin + d1.cin + d2.cin + (state.eventOn ? ev.cin : 0)), 1, 14);
-  const cul = clamp(Math.round(55 + d0.cul + d1.cul + d2.cul + (state.eventOn ? ev.cul : 0)), 12, 99);
+  const isModernStat = state.year >= 2000;
+  const vac = clamp(+(6.2 + d0.vac + d2.vac + (state.year - 2026) * 0.08).toFixed(1), 2.1, 26.5);
+  const crowd = clamp(Math.round(68 + dm.cul * 0.5 - (d0.vac || 0) * 2), 25, 99);
+  const cin = clamp(Math.round(4 + dm.cin + d0.cin + d2.cin + (state.eventOn ? ev.cin : 0)), 1, 14);
+  const cul = clamp(Math.round(52 + dm.cul + d0.cul + d2.cul + (state.eventOn ? ev.cul : 0)), 12, 99);
 
   document.getElementById('seedBadge').textContent = `#XMN-${state.seed}`;
-  document.getElementById('statVac').textContent = `${vac}%`;
-  document.getElementById('statCin').textContent = `${cin} 館`;
-  document.getElementById('statCul').textContent = `${cul}`;
+  document.getElementById('statLabel1').textContent = isModernStat ? '推估空置率' : '街區熱度';
+  document.getElementById('statVal1').textContent = isModernStat ? `${vac}%` : `${crowd}`;
+  document.getElementById('statVal2').textContent = `${cin} 館`;
+  document.getElementById('statVal3').textContent = `${cul}`;
 
   document.getElementById('tagRow').innerHTML = [
+    `<span class="pill era">${era.label}</span>`,
     `${state.year} 年`, cam.label, t.label, w.label
-  ].map(s => `<span class="pill">${s}</span>`).join('');
+  ].map(s => s.startsWith('<span') ? s : `<span class="pill">${s}</span>`).join('');
 
   document.getElementById('resultTitle').textContent = state.eventOn
     ? ev.name
@@ -842,30 +839,24 @@ function renderAll() {
 
   document.getElementById('resultDesc').textContent = state.eventOn
     ? ev.desc
-    : '已關閉偶發事件，僅依照你手動設定的年代、時段、天氣與三個歷史轉折生成街景。';
+    : '已關閉偶發事件，僅依照你手動設定的百年年份、時段、天氣與歷史轉折生成街景。';
 
   const toggle = document.getElementById('btnEventToggle');
   toggle.textContent = state.eventOn ? '偶發事件：開' : '偶發事件：關';
   toggle.classList.toggle('active', state.eventOn);
 
-  const era = state.year <= 2008
-    ? 'subtle early-2000s 35mm film grain, vintage CRT shop monitors, classic boxy Taiwanese scooters'
-    : state.year >= 2035
-    ? 'subtle near-future Taipei urban renewal details mixed seamlessly with preserved historic facades, crisp digital cinema texture'
-    : 'authentic contemporary 35mm documentary look, natural film grain, realistic lived-in Taipei texture';
-
-  const vacTxt = vac >= 12
-    ? 'noticeable closed metal shutters, red "For Rent" banners, slightly dimmer arcade bays'
-    : 'densely occupied lively storefronts, warm glowing interiors spilling onto the sidewalk';
+  const eraDetails = state.year < 2000
+    ? `${dm.p}`
+    : `${d0.p}; ${d2.p}`;
 
   const prompt = [
     `5-second photorealistic 35mm live-action video, eye-level street shot of ${cam.p}, set in ${state.year}.`,
     `Camera: slow subtle forward dolly with delicate handheld documentary breathing.`,
-    `Environment: ${t.p}, ${w.p}. ${d0.p}; ${d1.p}; ${d2.p}.`,
-    `Street state: ${vacTxt}. ${era}.`,
+    `Environment: ${t.p}, ${w.p}. ${eraDetails}.`,
+    `Era styling: ${era.style}. Avoid: ${era.guard}.`,
     state.eventOn ? `Moment: ${ev.p}.` : '',
-    `Motion: natural pedestrians walking at varying distances, gentle steam rising from roadside food stalls, slight wind moving hanging banners, rippling reflections on damp pavement.`,
-    `Keep all building geometry and Traditional Chinese signboards crisp, stable, and unchanged with zero text morphing or flickering. 16:9, natural color grading, no CGI look.`
+    `Motion: natural pedestrians walking at varying distances, gentle steam rising from roadside stalls, slight wind moving banners, rippling reflections on damp pavement.`,
+    `Keep building geometry and Traditional Chinese signboards crisp and stable with zero text morphing. 16:9, no CGI look.`
   ].filter(Boolean).join(' ');
 
   document.getElementById('promptOut').textContent = prompt;
@@ -885,14 +876,14 @@ function spinMachine() {
   setTimeout(() => {
     dome.classList.remove('shaking');
     state.cam = CAMS[Math.floor(Math.random() * CAMS.length)].id;
+    state.dMid = D_MID[Math.floor(Math.random() * D_MID.length)].id;
     state.d2000 = D2000[Math.floor(Math.random() * D2000.length)].id;
-    state.d2010 = D2010[Math.floor(Math.random() * D2010.length)].id;
     state.d2020 = D2020[Math.floor(Math.random() * D2020.length)].id;
-    state.year = 2002 + Math.floor(Math.random() * 49);
+    state.year = 1950 + Math.floor(Math.random() * 101);
     state.time = TIMES[Math.floor(Math.random() * TIMES.length)].id;
     state.weather = WEATHERS[Math.floor(Math.random() * WEATHERS.length)].id;
     state.eventIdx = Math.floor(Math.random() * EVENTS.length);
-    state.seed = 1000 + Math.floor(Math.random() * 8999);
+    state.seed = state.year * 10 + Math.floor(Math.random() * 9);
     state.eventOn = true;
 
     capTop.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
@@ -914,6 +905,25 @@ document.getElementById('btnEventToggle').addEventListener('click', () => {
   renderAll();
 });
 
+document.getElementById('museInput').addEventListener('input', e => {
+  state.museUrl = e.target.value.trim();
+  localStorage.setItem('ximen_muse_url', state.museUrl);
+  renderAll();
+});
+
+document.getElementById('museLink').addEventListener('click', e => {
+  if (!state.museUrl) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.textContent = '請先在下方填入 Muse 網址';
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+      toast.textContent = '已複製 5 秒影片 Prompt';
+    }, 1800);
+  }
+});
+
 document.getElementById('btnCopy').addEventListener('click', async () => {
   const txt = document.getElementById('promptOut').textContent;
   try {
@@ -927,6 +937,7 @@ document.getElementById('btnCopy').addEventListener('click', async () => {
     document.body.removeChild(ta);
   }
   const toast = document.getElementById('toast');
+  toast.textContent = '已複製 5 秒影片 Prompt';
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 1800);
 });
