@@ -416,6 +416,48 @@
     transform: translate(2px, 2px);
   }
 
+  /* AI Launch Links */
+  .ai-launch {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .ai-launch {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ai-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--white);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-weight: 900;
+    transition: transform 0.08s, background 0.12s;
+  }
+
+  .ai-link:hover {
+    background: var(--yellow);
+    transform: translate(-1px, -1px);
+  }
+
+  .ai-note {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #525252;
+  }
+
   /* Optional Manual Controls */
   .card-title {
     display: flex;
@@ -598,6 +640,13 @@
 
         <div class="prompt-box" id="promptOut"></div>
         <button type="button" class="btn-copy" id="btnCopy">一鍵複製 5 秒影片 Prompt</button>
+
+        <div class="ai-launch">
+          <a class="ai-link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">開啟 Gemini</a>
+          <a class="ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">開啟 ChatGPT</a>
+          <a class="ai-link" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">開啟 Claude</a>
+        </div>
+        <p class="ai-note">先按上方複製，再點 AI 連結開新分頁貼上執行（URL 參數不保證自動填入輸入框）。</p>
       </section>
 
       <section class="card">
