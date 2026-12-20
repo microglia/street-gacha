@@ -392,12 +392,12 @@
   .ai-launch {
     margin-top: 12px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
 
-  @media (max-width: 720px) {
-    .ai-launch { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 560px) {
+    .ai-launch { grid-template-columns: 1fr; }
   }
 
   .ai-link {
@@ -603,24 +603,14 @@
           <a class="ai-link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">開啟 Gemini</a>
           <a class="ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">開啟 ChatGPT</a>
           <a class="ai-link" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">開啟 Claude</a>
-          <a class="ai-link" id="museLink" href="#" target="_blank" rel="noopener noreferrer">Muse（自訂）</a>
         </div>
-        <p class="ai-note">先按上方複製，再點 AI 連結開新分頁貼上執行。Muse 連結可在下方手動填入你使用的網址。</p>
+        <p class="ai-note">先按上方複製，再點 AI 連結開新分頁貼上執行。</p>
       </section>
 
       <section class="card">
         <div class="card-title">
           <span>手動調整轉蛋內容</span>
           <button type="button" class="chip active" id="btnEventToggle">偶發事件：開</button>
-        </div>
-
-        <div class="field">
-          <div class="field-label">
-            <span>Muse 網址（本機儲存）</span>
-          </div>
-          <div class="slider-row">
-            <input type="url" id="museInput" placeholder="https://..." style="flex:1;padding:8px 12px;border:2.5px solid var(--ink);border-radius:10px;font-size:14px;font-weight:700;">
-          </div>
         </div>
 
         <div class="field">
@@ -737,8 +727,7 @@ const state = {
   eventOn: true,
   eventIdx: 0,
   seed: 1975,
-  dialAngle: 0,
-  museUrl: localStorage.getItem('ximen_muse_url') || ''
+  dialAngle: 0
 };
 
 function clamp(v, min, max) {
@@ -800,12 +789,6 @@ function renderAll() {
 
   document.getElementById('yearSlider').value = state.year;
   document.getElementById('yearBadge').textContent = state.year;
-
-  const museInput = document.getElementById('museInput');
-  const museLink = document.getElementById('museLink');
-  museInput.value = state.museUrl;
-  museLink.href = state.museUrl || '#';
-  museLink.style.opacity = state.museUrl ? '1' : '0.55';
 
   const cam = CAMS.find(x => x.id === state.cam);
   const dm = D_MID.find(x => x.id === state.dMid);
@@ -903,25 +886,6 @@ document.getElementById('yearSlider').addEventListener('input', e => {
 document.getElementById('btnEventToggle').addEventListener('click', () => {
   state.eventOn = !state.eventOn;
   renderAll();
-});
-
-document.getElementById('museInput').addEventListener('input', e => {
-  state.museUrl = e.target.value.trim();
-  localStorage.setItem('ximen_muse_url', state.museUrl);
-  renderAll();
-});
-
-document.getElementById('museLink').addEventListener('click', e => {
-  if (!state.museUrl) {
-    e.preventDefault();
-    const toast = document.getElementById('toast');
-    toast.textContent = '請先在下方填入 Muse 網址';
-    toast.classList.add('show');
-    setTimeout(() => {
-      toast.classList.remove('show');
-      toast.textContent = '已複製 5 秒影片 Prompt';
-    }, 1800);
-  }
 });
 
 document.getElementById('btnCopy').addEventListener('click', async () => {
